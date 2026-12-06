@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 IMPACT Retreat | F3 Omaha</title>
 
-  <!-- SMS / iMessage / RCS Link Preview Card -->
+  <!-- SMS / iMessage / Android RCS Preview Card -->
   <meta property="og:title" content="2027 IMPACT Retreat — Pre-Flight & Cabin Hub" />
   <meta property="og:description" content="Jan 7–9, 2027 • Creighton University Retreat Center. Packing list, carpools, directions, and live cabin assignment." />
-  <meta property="og:image" content="/impact-logo.png" />
+  <meta property="og:image" content="https://impactretreat2027.netlify.app/impact-logo.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:image" content="/impact-logo.png" />
+  <meta name="twitter:image" content="https://impactretreat2027.netlify.app/impact-logo.png" />
 
-  <!-- Browser Tab & Save-to-Home-Screen App Icon (iOS & Android) -->
+  <!-- Home-Screen App Icon & Title (iOS & Android) -->
   <link rel="icon" type="image/png" href="/impact-logo.png" />
   <link rel="apple-touch-icon" href="/impact-logo.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,33 +22,66 @@
   <meta name="theme-color" content="#0b0e0c" />
 
   <style>
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #0b0e0c;
-      overflow: hidden;
+      min-height: 100vh;
+      background: #0b0e0c;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
     }
-    iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
+    img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+      letter-spacing: 0.03em;
+    }
+    p {
+      font-size: 13px;
+      color: #9ca3af;
+      max-width: 300px;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    a.btn {
+      background: #f59e0b;
+      color: #0b0e0c;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
     }
   </style>
 </head>
 <body>
-  <iframe id="appFrame" allow="clipboard-write"></iframe>
+  <img src="/impact-logo.png" alt="2027 IMPACT Retreat" />
+  <h1>2027 IMPACT RETREAT</h1>
+  <p>Loading your Pre-Flight &amp; Cabin Hub...<br><strong>Tip:</strong> Tap Share &rarr; <em>Add to Home Screen</em> to keep the IMPACT icon on your phone.</p>
+  <a id="launchBtn" class="btn" href="#">Open Hub Now</a>
+
   <script>
-    // Replace with your deployed Google Apps Script Web App URL:
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwP7FkOJEFmkSh9EANSjA4rogkVcEIoanBn-Po-SBKGWHuDsjUp-xn8AuHE1sKUaTZqPA/exec";
-    
-    // Forward ?pax=F3Name query parameter straight into the Apps Script app
-    const targetUrl = GAS_WEB_APP_URL + (window.location.search || "");
-    document.getElementById("appFrame").src = targetUrl;
+    // Replace with your working script.google.com/macros/s/.../exec URL:
+    var GAS_URL = "PASTE_YOUR_WORKING_EXEC_URL_HERE";
+    var destination = GAS_URL + (window.location.search || "");
+    document.getElementById("launchBtn").href = destination;
+
+    // Brief 1.5-second splash so the IMPACT icon & title register cleanly, then forward top-level
+    setTimeout(function () {
+      window.location.replace(destination);
+    }, 1500);
   </script>
 </body>
 </html>
